@@ -35,4 +35,32 @@ class AuthController extends Controller
             ],
         ], 201);
     }
+
+        public function login(Request $request)
+    {
+        $data = $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+
+        $user = User::where('email', $data['email'])->first();
+
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            return response()->json([
+                'message' => 'Invalid email or password',
+            ], 401);
+        }
+
+        $token = $user->createToken('mobile')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Login successful',
+            'token'   => $token,
+            'user'    => [
+                'id'        => $user->id,
+                'full_name' => $user->name,
+                'email'     => $user->email,
+            ],
+        ], 200);
+    }
 }
