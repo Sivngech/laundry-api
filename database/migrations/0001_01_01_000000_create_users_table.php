@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -17,19 +18,25 @@ use Illuminate\Database\Migrations\Migration;
  */
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        // No-op: the team database owns the users table.
+        Schema::create('users', function (Blueprint $table) {
+            $table->integer('id')->autoIncrement();
+
+            $table->string('name', 100);
+            $table->string('email', 150)->unique();
+            $table->string('phone', 20)->nullable();
+            $table->string('password', 255);
+            $table->string('role', 20);
+
+            $table->timestamp('created_at')
+                ->nullable()
+                ->useCurrent();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        // No-op: never drop the team-owned users table.
+        Schema::dropIfExists('users');
     }
 };
