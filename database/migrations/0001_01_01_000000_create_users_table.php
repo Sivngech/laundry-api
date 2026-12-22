@@ -2,9 +2,20 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
+/**
+ * Intentionally empty.
+ *
+ * The `users` table is owned by the team database schema (Dump20261215.sql)
+ * and must never be created, altered or dropped by Laravel migrations.
+ *
+ * The Laravel support tables `password_reset_tokens` and `sessions`, which
+ * this migration originally created, are now managed exclusively by
+ * 2026_12_16_000000_create_auth_support_tables.php.
+ *
+ * This file is kept (not deleted) because its name is already recorded in
+ * the `migrations` table of khmer_laundry_local.
+ */
 return new class extends Migration
 {
     public function up(): void

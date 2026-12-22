@@ -2,12 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
+ * Matches the team-owned users table: name, email, phone, password, role, created_at.
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
@@ -25,21 +28,41 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'name' => Str::limit(fake()->name(), 100, ''),
+            'email' => Str::lower(fake()->unique()->safeEmail()),
+            'phone' => fake()->numerify('0#########'),
             'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'role' => UserRole::Customer,
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * A user with the admin role.
      */
-    public function unverified(): static
+    public function admin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'role' => UserRole::Admin,
+        ]);
+    }
+
+    /**
+     * A user with the delivery_staff role.
+     */
+    public function deliveryStaff(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::DeliveryStaff,
+        ]);
+    }
+
+    /**
+     * A user without a phone number.
+     */
+    public function withoutPhone(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'phone' => null,
         ]);
     }
 }
